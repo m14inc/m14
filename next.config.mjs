@@ -7,9 +7,10 @@ const nextConfig = {
   images: {
     unoptimized: true, // disable Next.js image optimization for static hosting
   },
-  assetPrefix: isProd ? '/m14/' : '',
+  assetPrefix: isProd ? '/m14' : '',
   basePath: isProd ? '/m14' : '',
   output: 'export', // static export
+  trailingSlash: true,
   eslint: {
     ignoreDuringBuilds: true,
   },
