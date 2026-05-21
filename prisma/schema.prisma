@@ -7,11 +7,20 @@ datasource db {
 }
 
 model User {
-  id        String    @id @default(cuid())
-  email     String    @unique
-  createdAt DateTime  @default(now())
-  updatedAt DateTime  @updatedAt
-  sessions  Session[]
+  id           String           @id @default(cuid())
+  email        String           @unique
+  role         UserRole         @default(USER)
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+  sessions     Session[]
+  createdJobs  Job[]            @relation("CreatedJobs")
+  applications JobApplication[]
+}
+
+enum UserRole {
+  USER  @map("user")
+  ADMIN @map("admin")
+  SUPER @map("super")
 }
 
 model EmailOtp {
@@ -39,4 +48,37 @@ model Session {
 
   @@index([userId])
   @@index([expiresAt])
+}
+
+model Job {
+  id           String           @id @default(cuid())
+  title        String
+  description  String
+  location     String
+  active       Boolean          @default(true)
+  compensation String?
+  techStack    String[]         @default([])
+  category     String?
+  benefits     String?
+  tags         String[]         @default([])
+  createdById  String?
+  createdBy    User?            @relation("CreatedJobs", fields: [createdById], references: [id], onDelete: SetNull)
+  applications JobApplication[]
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+
+  @@index([active])
+  @@index([createdAt])
+}
+
+model JobApplication {
+  id        String   @id @default(cuid())
+  jobId     String
+  job       Job      @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([jobId, userId])
+  @@index([userId])
 }

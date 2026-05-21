@@ -23,6 +23,7 @@ export function Navigation() {
     { href: "#why-nearshore", label: "Why Nearshore" },
     { href: "#case-studies", label: "Case Studies" },
     { href: "#technologies", label: "Technologies" },
+    { href: "/jobs", label: "Jobs" },
     { href: "#contact", label: "Contact" },
   ]
 
