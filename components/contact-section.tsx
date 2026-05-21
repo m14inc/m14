@@ -133,8 +133,7 @@ export function ContactSection() {
                 </div>
                 <div>
                   <h4 className="font-semibold mb-1">Email Us</h4>
-                  <p className="text-muted-foreground">hello@neartechsolutions.com</p>
-                  <p className="text-muted-foreground">sales@neartechsolutions.com</p>
+                  <p className="text-muted-foreground">hello@m14.pro</p>
                 </div>
               </div>
 
