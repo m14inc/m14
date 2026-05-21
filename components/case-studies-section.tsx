@@ -39,7 +39,7 @@ export function CaseStudiesSection() {
         <div className="text-center mb-16">
           <h2 className="text-3xl sm:text-4xl font-bold mb-4 text-balance">Success Stories</h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto text-pretty">
-            Discover how we've helped businesses transform their operations and achieve remarkable results through
+            Discover how we&apos;ve helped businesses transform their operations and achieve remarkable results through
             innovative software solutions.
           </p>
         </div>

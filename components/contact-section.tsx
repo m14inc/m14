@@ -34,7 +34,7 @@ export function ContactSection() {
     <section id="contact" className="py-20 bg-muted/30">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
-          <h2 className="text-3xl sm:text-4xl font-bold mb-4 text-balance">Let's Build Together</h2>
+          <h2 className="text-3xl sm:text-4xl font-bold mb-4 text-balance">Let&apos;s Build Together</h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto text-pretty">
             Ready to accelerate your development goals? Get in touch with our team to discuss your project and discover
             how we can help you succeed.
@@ -121,7 +121,7 @@ export function ContactSection() {
             <div>
               <h3 className="text-2xl font-bold mb-6">Get in Touch</h3>
               <p className="text-muted-foreground mb-8 text-pretty">
-                We're here to answer your questions and discuss how we can help bring your vision to life. Reach out
+                We&apos;re here to answer your questions and discuss how we can help bring your vision to life. Reach out
                 through any of these channels.
               </p>
             </div>
