@@ -1,0 +1,185 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model User {
+  id                String             @id @default(cuid())
+  email             String             @unique
+  role              UserRole           @default(USER)
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
+  sessions          Session[]
+  createdJobs       Job[]              @relation("CreatedJobs")
+  applications      JobApplication[]
+  potentialClients  PotentialClient[]
+  chatConversations ChatConversation[]
+}
+
+enum UserRole {
+  USER  @map("user")
+  ADMIN @map("admin")
+  SUPER @map("super")
+}
+
+model EmailOtp {
+  id         String    @id @default(cuid())
+  email      String
+  codeHash   String
+  attempts   Int       @default(0)
+  expiresAt  DateTime
+  consumedAt DateTime?
+  createdAt  DateTime  @default(now())
+
+  @@index([email])
+  @@index([expiresAt])
+}
+
+model Session {
+  id        String    @id @default(cuid())
+  tokenHash String    @unique
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model ChatConversation {
+  id            String        @id @default(cuid())
+  userId        String
+  user          User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title         String?
+  agentModel    String?
+  messages      ChatMessage[]
+  lastMessageAt DateTime      @default(now())
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  @@index([userId])
+  @@index([lastMessageAt])
+}
+
+model ChatMessage {
+  id             String           @id @default(cuid())
+  conversationId String
+  conversation   ChatConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  role           ChatMessageRole
+  content        String
+  createdAt      DateTime         @default(now())
+
+  @@index([conversationId])
+  @@index([createdAt])
+}
+
+model GuestChatConversation {
+  id            String             @id @default(cuid())
+  guestId       String
+  guestName     String?
+  guestEmail    String?
+  guestPhone    String?
+  agentModel    String?
+  messages      GuestChatMessage[]
+  lastMessageAt DateTime           @default(now())
+  createdAt     DateTime           @default(now())
+  updatedAt     DateTime           @updatedAt
+
+  @@index([guestId])
+  @@index([guestEmail])
+  @@index([lastMessageAt])
+}
+
+model GuestChatMessage {
+  id             String                @id @default(cuid())
+  conversationId String
+  conversation   GuestChatConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  role           ChatMessageRole
+  content        String
+  createdAt      DateTime              @default(now())
+
+  @@index([conversationId])
+  @@index([createdAt])
+}
+
+enum ChatMessageRole {
+  USER      @map("user")
+  ASSISTANT @map("assistant")
+  SYSTEM    @map("system")
+}
+
+model Job {
+  id           String           @id @default(cuid())
+  title        String
+  description  String
+  location     String
+  active       Boolean          @default(true)
+  compensation String?
+  techStack    String           @default("[]")
+  category     String?
+  benefits     String?
+  tags         String           @default("[]")
+  createdById  String?
+  createdBy    User?            @relation("CreatedJobs", fields: [createdById], references: [id], onDelete: SetNull)
+  applications JobApplication[]
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+
+  @@index([active])
+  @@index([createdAt])
+}
+
+model JobApplication {
+  id        String   @id @default(cuid())
+  jobId     String
+  job       Job      @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([jobId, userId])
+  @@index([userId])
+}
+
+model PotentialClient {
+  id               String                @id @default(cuid())
+  companyName      String
+  contactName      String?
+  contactTitle     String?
+  linkedinUrl      String?
+  companyWebsite   String?
+  location         String?
+  hiringSignal     String
+  engineeringRoles String                @default("[]")
+  technologies     String                @default("[]")
+  seniority        String                @default("[]")
+  confidenceScore  Float
+  matchReason      String
+  outreachAngle    String?
+  sourceUrls       String                @default("[]")
+  searchQuery      String?
+  status           PotentialClientStatus @default(NEW)
+  data             String
+  createdById      String?
+  createdBy        User?                 @relation(fields: [createdById], references: [id], onDelete: SetNull)
+  createdAt        DateTime              @default(now())
+  updatedAt        DateTime              @updatedAt
+
+  @@index([createdAt])
+  @@index([status])
+  @@index([companyName])
+  @@index([createdById])
+}
+
+enum PotentialClientStatus {
+  NEW       @map("new")
+  REVIEWED  @map("reviewed")
+  CONTACTED @map("contacted")
+  REJECTED  @map("rejected")
+}

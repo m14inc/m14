@@ -34,7 +34,7 @@ export function AboutSection() {
               </div>
               <h3 className="text-xl font-semibold mb-4">Mission-Driven</h3>
               <p className="text-muted-foreground">
-                We're committed to bridging the gap between exceptional talent and innovative companies, creating
+                We&apos;re committed to bridging the gap between exceptional talent and innovative companies, creating
                 lasting partnerships that drive mutual success.
               </p>
             </CardContent>
@@ -47,7 +47,7 @@ export function AboutSection() {
               </div>
               <h3 className="text-xl font-semibold mb-4">Proven Excellence</h3>
               <p className="text-muted-foreground">
-                With a 98% client satisfaction rate and hundreds of successful projects, we've established ourselves as
+                With a 98% client satisfaction rate and hundreds of successful projects, we&apos;ve established ourselves as
                 a trusted technology partner.
               </p>
             </CardContent>

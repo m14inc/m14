@@ -13,24 +13,19 @@ interface ThemeContextType {
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined)
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState<Theme>("light") // Default to light theme
-  const [mounted, setMounted] = useState(false)
+  const [theme, setTheme] = useState<Theme>(() => {
+    if (typeof window === "undefined") {
+      return "light"
+    }
 
-  useEffect(() => {
-    setMounted(true)
-    // Check for saved theme preference or default to light
     const savedTheme = localStorage.getItem("theme") as Theme | null
-    if (savedTheme) {
-      setTheme(savedTheme)
-    }
-  }, [])
+    return savedTheme ?? "light"
+  })
 
   useEffect(() => {
-    if (mounted) {
-      localStorage.setItem("theme", theme)
-      document.documentElement.className = theme
-    }
-  }, [theme, mounted])
+    localStorage.setItem("theme", theme)
+    document.documentElement.className = theme
+  }, [theme])
 
   const toggleTheme = () => {
     setTheme((prev) => (prev === "light" ? "dark" : "light"))
@@ -38,7 +33,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   return (
     <ThemeContext.Provider value={{ theme, toggleTheme }}>
-      <div className={mounted ? theme : "light"}>{children}</div>
+      <div className={theme}>{children}</div>
     </ThemeContext.Provider>
   )
 }

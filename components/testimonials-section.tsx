@@ -38,7 +38,7 @@ export function TestimonialsSection() {
         <div className="text-center mb-16">
           <h2 className="text-3xl sm:text-4xl font-bold mb-4 text-balance">What Our Clients Say</h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto text-pretty">
-            Don't just take our word for it. Here's what industry leaders say about their experience working with M14
+            Don&apos;t just take our word for it. Here&apos;s what industry leaders say about their experience working with M14
             inc.
           </p>
         </div>
@@ -52,7 +52,7 @@ export function TestimonialsSection() {
                     <Star key={i} className="h-4 w-4 fill-accent text-accent" />
                   ))}
                 </div>
-                <blockquote className="text-muted-foreground mb-6 text-pretty">"{testimonial.testimonial}"</blockquote>
+                <blockquote className="text-muted-foreground mb-6 text-pretty">&ldquo;{testimonial.testimonial}&rdquo;</blockquote>
                 <div className="flex items-center">
                   <img
                     src={testimonial.image || "/placeholder.svg"}
@@ -74,7 +74,7 @@ export function TestimonialsSection() {
         <div className="bg-accent/5 rounded-2xl p-8 md:p-12 text-center">
           <h3 className="text-2xl font-bold mb-4">Join Our Success Stories</h3>
           <p className="text-muted-foreground mb-6 max-w-2xl mx-auto text-pretty">
-            Ready to experience the M14 inc difference? Let's discuss how we can help accelerate your development goals
+            Ready to experience the M14 inc difference? Let&apos;s discuss how we can help accelerate your development goals
             and drive your business forward.
           </p>
           <div className="flex items-center justify-center space-x-8">

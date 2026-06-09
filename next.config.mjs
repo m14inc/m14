@@ -11,11 +11,7 @@ const nextConfig = {
   basePath: isProd ? '' : '',
   // assetPrefix: isProd ? '/m14' : '',
   // basePath: isProd ? '/m14' : '',
-  output: 'export', // static export
   trailingSlash: true,
-  eslint: {
-    ignoreDuringBuilds: true,
-  },
   typescript: {
     ignoreBuildErrors: true,
   },
