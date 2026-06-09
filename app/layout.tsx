@@ -5,6 +5,7 @@ import { GeistMono } from "geist/font/mono"
 import { Analytics } from "@vercel/analytics/next"
 import { Suspense } from "react"
 import { ThemeProvider } from "@/contexts/theme-context"
+import { ChatWidget } from "@/components/chat-widget"
 import "./globals.css"
 
 export const metadata: Metadata = {
@@ -24,6 +25,7 @@ export default function RootLayout({
       <body className={`font-sans ${GeistSans.variable} ${GeistMono.variable}`}>
         <ThemeProvider>
           <Suspense fallback={<div>Loading...</div>}>{children}</Suspense>
+          <ChatWidget />
           <Analytics />
         </ThemeProvider>
       </body>

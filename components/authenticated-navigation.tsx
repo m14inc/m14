@@ -62,7 +62,7 @@ export function AuthenticatedNavigation() {
           aria-label={isOpen ? "Close menu" : "Open menu"}
           aria-expanded={isOpen}
           onClick={() => setIsOpen((current) => !current)}
-          className="relative flex h-10 w-10 items-center justify-center rounded-md border bg-card transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] md:hidden"
+          className="relative flex h-10 w-10 items-center justify-center rounded-md border bg-card transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] md:hidden mr-3"
         >
           <span
             className={cn(

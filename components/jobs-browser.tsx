@@ -103,7 +103,7 @@ function ApplyControl({ job }: { job: JobsBrowserJob }) {
 function EmptyDetail({ jobsCount }: { jobsCount: number }) {
   return (
     <Card className="h-full rounded-lg">
-      <CardContent className="flex min-h-[420px] flex-col items-center justify-center gap-5 p-8 text-center">
+      <CardContent className="flex min-h-105 flex-col items-center justify-center gap-5 p-8 text-center">
         <div className="flex h-16 w-16 items-center justify-center rounded-lg bg-accent text-accent-foreground">
           <Sparkles className="h-8 w-8" />
         </div>
@@ -261,7 +261,7 @@ export function JobsBrowser({ jobs, showSuperAdminDetails = false }: { jobs: Job
   const appliedJobsCount = jobs.filter((job) => job.hasApplied).length
 
   return (
-    <section className="grid min-h-[640px] gap-4 lg:grid-cols-[minmax(280px,30%)_1fr]">
+    <section className="grid min-h-160 gap-4 lg:grid-cols-[minmax(280px,30%)_1fr]">
       <aside className="flex min-h-0 flex-col rounded-lg border bg-card">
         <div className="space-y-3 border-b p-3">
           <div className="flex rounded-md border bg-background p-1">
@@ -298,7 +298,7 @@ export function JobsBrowser({ jobs, showSuperAdminDetails = false }: { jobs: Job
             />
           </div>
         </div>
-        <div className="max-h-[560px] min-h-0 overflow-y-auto p-2">
+        <div className="min-h-0 overflow-y-auto p-2">
           {filteredJobs.length > 0 ? (
             <div className="grid gap-2">
               {filteredJobs.map((job) => {
@@ -350,7 +350,7 @@ export function JobsBrowser({ jobs, showSuperAdminDetails = false }: { jobs: Job
         </div>
       </aside>
 
-      <div className="min-h-[520px]">
+      <div className="min-h-130">
         {selectedJob ? (
           <JobDetail job={selectedJob} showSuperAdminDetails={showSuperAdminDetails} />
         ) : (
