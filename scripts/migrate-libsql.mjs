@@ -39,6 +39,16 @@ function makeInitialMigrationIdempotent(sql) {
     .replaceAll("CREATE INDEX ", "CREATE INDEX IF NOT EXISTS ")
 }
 
+function migrationStatements(sql) {
+  return sql
+    .split("\n")
+    .filter((line) => !line.trimStart().startsWith("--"))
+    .join("\n")
+    .split(";")
+    .map((statement) => statement.trim())
+    .filter(Boolean)
+}
+
 const migrationsDir = join(process.cwd(), "prisma", "migrations")
 
 if (!existsSync(migrationsDir)) {
@@ -81,7 +91,7 @@ for (const migration of migrations) {
   }
 
   console.log(`Applying migration ${migration.name}`)
-  await client.migrate([makeInitialMigrationIdempotent(sql)])
+  await client.migrate(migrationStatements(makeInitialMigrationIdempotent(sql)))
   await client.execute({
     sql: `INSERT INTO "_m14_migrations" ("id", "checksum") VALUES (?, ?)`,
     args: [migration.name, migrationChecksum],
