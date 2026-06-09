@@ -3,7 +3,8 @@
 import { useState } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { BriefcaseBusiness, UserRound } from "lucide-react"
+import { BriefcaseBusiness, LogOut, UserRound } from "lucide-react"
+import { signOutAction } from "@/app/profile/actions"
 import { cn } from "@/lib/utils"
 
 const menuItems = [
@@ -57,6 +58,16 @@ export function AuthenticatedNavigation() {
           <MenuLinks pathname={pathname} />
         </div>
 
+        <form action={signOutAction} className="hidden md:block">
+          <button
+            type="submit"
+            className="inline-flex h-9 items-center gap-2 rounded-sm border bg-card px-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
+          >
+            <LogOut className="h-4 w-4" />
+            <span>Log out</span>
+          </button>
+        </form>
+
         <button
           type="button"
           aria-label={isOpen ? "Close menu" : "Open menu"}
@@ -91,8 +102,17 @@ export function AuthenticatedNavigation() {
           isOpen ? "max-h-40 translate-y-0 opacity-100" : "max-h-0 -translate-y-2 opacity-0",
         )}
       >
-        <div className="mb-3 grid gap-1 rounded-md border bg-card p-1 shadow-sm">
+        <div className="mb-3 grid gap-1 rounded-md border bg-card p-1 shadow-sm mr-3">
           <MenuLinks mobile pathname={pathname} onNavigate={() => setIsOpen(false)} />
+          <form action={signOutAction}>
+            <button
+              type="submit"
+              className="inline-flex h-11 w-full items-center gap-2 rounded-sm px-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
+            >
+              <LogOut className="h-4 w-4" />
+              <span>Log out</span>
+            </button>
+          </form>
         </div>
       </div>
     </nav>

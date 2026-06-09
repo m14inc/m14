@@ -3,7 +3,7 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
+  provider = "sqlite"
 }
 
 model User {
@@ -121,10 +121,10 @@ model Job {
   location     String
   active       Boolean          @default(true)
   compensation String?
-  techStack    String[]         @default([])
+  techStack    String           @default("[]")
   category     String?
   benefits     String?
-  tags         String[]         @default([])
+  tags         String           @default("[]")
   createdById  String?
   createdBy    User?            @relation("CreatedJobs", fields: [createdById], references: [id], onDelete: SetNull)
   applications JobApplication[]
@@ -156,16 +156,16 @@ model PotentialClient {
   companyWebsite   String?
   location         String?
   hiringSignal     String
-  engineeringRoles String[]              @default([])
-  technologies     String[]              @default([])
-  seniority        String[]              @default([])
+  engineeringRoles String                @default("[]")
+  technologies     String                @default("[]")
+  seniority        String                @default("[]")
   confidenceScore  Float
   matchReason      String
   outreachAngle    String?
-  sourceUrls       String[]              @default([])
+  sourceUrls       String                @default("[]")
   searchQuery      String?
   status           PotentialClientStatus @default(NEW)
-  data             Json
+  data             String
   createdById      String?
   createdBy        User?                 @relation(fields: [createdById], references: [id], onDelete: SetNull)
   createdAt        DateTime              @default(now())

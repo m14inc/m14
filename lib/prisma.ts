@@ -1,12 +1,16 @@
 import { PrismaClient } from "@prisma/client"
-import { PrismaPg } from "@prisma/adapter-pg"
+import { PrismaLibSql } from "@prisma/adapter-libsql"
+import { requiredEnv } from "@/lib/env"
 
 const globalForPrisma = globalThis as unknown as {
   prisma?: PrismaClient
 }
 
-const adapter = new PrismaPg({
-  connectionString: process.env.DATABASE_URL,
+const tursoDatabaseUrl = process.env.TURSO_DATABASE_URL
+
+const adapter = new PrismaLibSql({
+  url: tursoDatabaseUrl ?? requiredEnv("DATABASE_URL"),
+  authToken: tursoDatabaseUrl ? requiredEnv("TURSO_AUTH_TOKEN") : process.env.TURSO_AUTH_TOKEN,
 })
 
 export const prisma =

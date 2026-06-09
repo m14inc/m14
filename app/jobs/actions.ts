@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache"
 import { redirect } from "next/navigation"
 import { z } from "zod"
 import { getCurrentUser } from "@/lib/auth"
+import { jsonStringFromStringArray } from "@/lib/json-arrays"
 import { prisma } from "@/lib/prisma"
 
 const jobSchema = z.object({
@@ -65,10 +66,10 @@ export async function createJobAction(formData: FormData) {
       location: parsed.location,
       active: formData.get("active") === "on",
       compensation: optionalText(parsed.compensation),
-      techStack: listFromForm(formData, "techStack"),
+      techStack: jsonStringFromStringArray(listFromForm(formData, "techStack")),
       category: optionalText(parsed.category),
       benefits: optionalText(parsed.benefits),
-      tags: listFromForm(formData, "tags"),
+      tags: jsonStringFromStringArray(listFromForm(formData, "tags")),
       createdById: user.id,
     },
   })
@@ -97,10 +98,10 @@ export async function updateJobAction(formData: FormData) {
       location: parsed.location,
       active: formData.get("active") === "on",
       compensation: optionalText(parsed.compensation),
-      techStack: listFromForm(formData, "techStack"),
+      techStack: jsonStringFromStringArray(listFromForm(formData, "techStack")),
       category: optionalText(parsed.category),
       benefits: optionalText(parsed.benefits),
-      tags: listFromForm(formData, "tags"),
+      tags: jsonStringFromStringArray(listFromForm(formData, "tags")),
     },
   })
 

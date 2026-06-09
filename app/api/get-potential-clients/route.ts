@@ -2,6 +2,7 @@ import { NextResponse } from "next/server"
 import { z } from "zod"
 import type { Prisma } from "@prisma/client"
 import { getCurrentUser } from "@/lib/auth"
+import { jsonStringFromStringArray } from "@/lib/json-arrays"
 import { prisma } from "@/lib/prisma"
 import {
   getPotentialClientsRequestSchema,
@@ -310,21 +311,21 @@ function clientToCreateInput(
     companyWebsite: normalizeNullable(client.companyWebsite),
     location: normalizeNullable(client.location),
     hiringSignal: client.hiringSignal,
-    engineeringRoles: client.engineeringRoles,
-    technologies: client.technologies,
-    seniority: client.seniority,
+    engineeringRoles: jsonStringFromStringArray(client.engineeringRoles),
+    technologies: jsonStringFromStringArray(client.technologies),
+    seniority: jsonStringFromStringArray(client.seniority),
     confidenceScore: client.confidenceScore,
     matchReason: client.matchReason,
     outreachAngle: normalizeNullable(client.outreachAngle),
-    sourceUrls,
+    sourceUrls: jsonStringFromStringArray(sourceUrls),
     searchQuery,
     createdById,
-    data: {
+    data: JSON.stringify({
       ...client,
       sourceUrls,
       schemaVersion: 1,
       webScrapeEvidence: client.webScrapeEvidence,
-    },
+    }),
   }
 }
 
@@ -618,8 +619,6 @@ async function saveUniquePotentialClients(
   cutoff: Date,
 ) {
   return prisma.$transaction(async (tx) => {
-    await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext('potential_clients_dedupe'))`
-
     const recentlyStoredClients = await getRecentlyStoredClientsForTransaction(tx, cutoff)
     const filteredResult = filterDuplicateClients(clients, recentlyStoredClients)
     const created = await Promise.all(

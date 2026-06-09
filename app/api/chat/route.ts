@@ -4,6 +4,7 @@ import { randomBytes } from "node:crypto"
 import { z } from "zod"
 import { cookies } from "next/headers"
 import { getCurrentUser } from "@/lib/auth"
+import { stringArrayFromJson } from "@/lib/json-arrays"
 import { prisma } from "@/lib/prisma"
 
 const guestCookieName = "m14_chat_guest"
@@ -177,8 +178,10 @@ async function getCurrentPageContext(currentPath: string | undefined, user: Awai
           `Location: ${job.location}`,
           job.compensation ? `Compensation: ${job.compensation}` : null,
           job.category ? `Category: ${job.category}` : null,
-          job.techStack.length > 0 ? `Tech stack: ${job.techStack.join(", ")}` : null,
-          job.tags.length > 0 ? `Tags: ${job.tags.join(", ")}` : null,
+          stringArrayFromJson(job.techStack).length > 0
+            ? `Tech stack: ${stringArrayFromJson(job.techStack).join(", ")}`
+            : null,
+          stringArrayFromJson(job.tags).length > 0 ? `Tags: ${stringArrayFromJson(job.tags).join(", ")}` : null,
           job.benefits ? `Benefits: ${job.benefits}` : null,
           `Applicant count: ${job._count.applications}`,
           `Current user has applied: ${job.applications.length > 0 ? "yes" : "no"}`,

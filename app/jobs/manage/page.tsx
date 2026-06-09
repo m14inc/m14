@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { getCurrentUser } from "@/lib/auth"
+import { stringArrayFromJson } from "@/lib/json-arrays"
 import { prisma } from "@/lib/prisma"
 
 function csv(values: string[]) {
@@ -127,7 +128,13 @@ export default async function ManageJobsPage() {
               <CardContent className="space-y-4">
                 <form action={updateJobAction} className="space-y-5">
                   <input type="hidden" name="id" value={job.id} />
-                  <JobFields job={job} />
+                  <JobFields
+                    job={{
+                      ...job,
+                      techStack: stringArrayFromJson(job.techStack),
+                      tags: stringArrayFromJson(job.tags),
+                    }}
+                  />
                   <Button type="submit">
                     <Save className="h-4 w-4" />
                     Save

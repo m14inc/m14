@@ -4,6 +4,7 @@ import { AuthenticatedNavigation } from "@/components/authenticated-navigation"
 import { JobsBrowser } from "@/components/jobs-browser"
 import { Button } from "@/components/ui/button"
 import { getCurrentUser } from "@/lib/auth"
+import { stringArrayFromJson } from "@/lib/json-arrays"
 import { prisma } from "@/lib/prisma"
 
 export default async function JobsPage() {
@@ -56,10 +57,10 @@ export default async function JobsPage() {
     description: job.description,
     location: job.location,
     compensation: job.compensation,
-    techStack: job.techStack,
+    techStack: stringArrayFromJson(job.techStack),
     category: job.category,
     benefits: job.benefits,
-    tags: job.tags,
+    tags: stringArrayFromJson(job.tags),
     applicantCount: job._count.applications,
     hasApplied: job.applications.some((application) => application.userId === user.id),
     createdAt: job.createdAt.toISOString(),
