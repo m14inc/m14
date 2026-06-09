@@ -2,6 +2,7 @@ import "server-only"
 
 import { cookies } from "next/headers"
 import { createHash, randomBytes, randomInt } from "node:crypto"
+import { sendOtpEmail } from "@/lib/email"
 import { prisma } from "@/lib/prisma"
 
 export const sessionCookieName = "m14_session"
@@ -39,7 +40,11 @@ export async function createEmailOtp(email: string) {
     },
   })
 
-  console.info(`[auth] OTP for ${normalizedEmail}: ${code}`)
+  await sendOtpEmail({
+    email: normalizedEmail,
+    code,
+    expiresAt,
+  })
 
   return { email: normalizedEmail, code, expiresAt }
 }
